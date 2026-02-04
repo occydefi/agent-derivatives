@@ -246,7 +246,7 @@ app.get("/api/leaderboard", (req, res) => {
 // AI-powered endpoints
 app.get("/api/ai/analyze/:agentId", async (req, res) => {
   try {
-    const agent = listedAgents.get(req.params.agentId);
+    const agent = agents.get(req.params.agentId);
     if (!agent) return res.status(404).json({ error: "Agent not found" });
     const analysis = await ai.analyzeAgentValue(agent);
     res.json({ success: true, agent: agent.name, analysis });
@@ -263,7 +263,7 @@ app.post("/api/ai/evaluate-position", async (req, res) => {
 
 app.get("/api/ai/market-overview", async (req, res) => {
   try {
-    const allAgents = Array.from(listedAgents.values());
+    const allAgents = Array.from(agents.values());
     const overview = await ai.marketOverview(allAgents);
     res.json({ success: true, overview });
   } catch (e) { res.status(500).json({ error: e.message }); }
